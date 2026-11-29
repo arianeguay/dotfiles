@@ -113,6 +113,14 @@ process_repo() {
   fi
   after=$(git -C "$repo" rev-parse HEAD)
 
+  # A pull that moves a submodule's pin leaves its checkout behind, and the parent
+  # then reads as dirty on every later run.
+  if [[ $before != "$after" && -f $repo/.gitmodules ]] &&
+     ! git -C "$repo" submodule update --init --recursive --quiet 2>/dev/null; then
+    report "$repo" fail "submodule update failed"
+    return
+  fi
+
   ahead=$(git -C "$repo" rev-list --count "$upstream..HEAD")
   if (( ahead > 0 )); then
     report "$repo" warn "$ahead unpushed commit(s)"

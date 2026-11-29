@@ -25,6 +25,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 Fast-forwards every git repository under `~/dev`, `~/src` and `~/dotfiles`, or under
 the directories given as arguments. It never stashes, merges or forces: a repository
 with local changes, unpushed commits or a diverged branch is reported and left alone.
+After a fast-forward, submodules are updated to their new pins.
 
 Each repository has a target branch: `git config pull-all.target <branch>` when set,
 otherwise the remote's default branch. A checkout on another branch is reported and
