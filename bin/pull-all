@@ -28,7 +28,8 @@ find_repos() {
   local root
   for root in "${ROOTS[@]}"; do
     [[ -d $root ]] || continue
-    find "$root" -type d \( -name '.*' -a ! -name .git \) -prune -o \
+    # -H follows a root that is itself a symlink (athena's ~/src -> /srv/data/src), and no link below it.
+    find -H "$root" -type d \( -name '.*' -a ! -name .git \) -prune -o \
                  -type d -name .git -print 2>/dev/null | sed 's|/\.git$||'
   done | sort
 }
