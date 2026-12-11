@@ -89,6 +89,7 @@ process_repo() {
   local repo=$1 upstream before after count ahead
 
   git -C "$repo" remote get-url origin >/dev/null 2>&1 || return
+  [[ $(git -C "$repo" config --type=bool pull-all.skip) == true ]] && return
 
   if ! git -C "$repo" fetch --quiet --prune 2>/dev/null; then
     report "$repo" fail "fetch failed"
