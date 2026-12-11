@@ -31,10 +31,14 @@ Each repository has a target branch: `git config pull-all.target <branch>` when 
 otherwise the remote's default branch. A checkout on another branch is reported and
 not pulled. In a terminal, a clean one is offered a switch; under cron it never prompts.
 
+A repository with `git config pull-all.skip true` is left alone and never listed, such as
+a checkout whose update is a deploy of its own.
+
 ```
 pull-all                    # default directories
 pull-all ~/work ~/dotfiles  # explicit directories
 git -C ~/work/app config pull-all.target develop
+git -C ~/work/live config pull-all.skip true
 ```
 
 ## claude-context
